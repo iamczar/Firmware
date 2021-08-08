@@ -545,8 +545,6 @@ RoverPositionControl::Run()
 			_act_controls.control[actuator_controls_s::INDEX_AIRBRAKES] = 0.0f;
 		}
 
-
-
 		/* Only publish if any of the proper modes are enabled */
 		if (_control_mode.flag_control_velocity_enabled ||
 		    _control_mode.flag_control_attitude_enabled ||
