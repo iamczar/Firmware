@@ -310,10 +310,10 @@ RoverPositionControl::control_position(const matrix::Vector2d &current_position,
 		float dist_target = get_distance_to_next_waypoint(_global_pos.lat, _global_pos.lon,
 				    (double)curr_wp(0), (double)curr_wp(1)); // pos_sp_triplet.current.lat, pos_sp_triplet.current.lon);
 
-		//PX4_INFO("Setpoint type %d", (int) pos_sp_triplet.current.type );
-		//PX4_INFO(" State machine state %d", (int) _pos_ctrl_state);
-		//PX4_INFO(" Setpoint Lat %f, Lon %f", (double) curr_wp(0), (double)curr_wp(1));
-		//PX4_INFO(" Distance to target %f", (double) dist_target);
+		PX4_INFO("Setpoint type %d", (int) pos_sp_triplet.current.type );
+		PX4_INFO(" State machine state %d", (int) _pos_ctrl_state);
+		PX4_INFO(" Setpoint Lat %f, Lon %f", (double) curr_wp(0), (double)curr_wp(1));
+		PX4_INFO(" Distance to target %f", (double) dist_target);
 
 		switch (_pos_ctrl_state) {
 		case GOTO_WAYPOINT: {
@@ -350,7 +350,7 @@ RoverPositionControl::control_position(const matrix::Vector2d &current_position,
 					_pos_ctrl_state = GOTO_WAYPOINT; // A new waypoint has arrived go to it
 				}
 
-				//PX4_INFO(" Distance between prev and curr waypoints %f", (double)dist_between_waypoints);
+				PX4_INFO(" Distance between prev and curr waypoints %f", (double)dist_between_waypoints);
 			}
 			break;
 
@@ -444,6 +444,8 @@ RoverPositionControl::Run()
 
 	/* run controller on gyro changes */
 	vehicle_angular_velocity_s angular_velocity;
+
+	PX4_INFO("Getting here");
 
 	if (_vehicle_angular_velocity_sub.update(&angular_velocity)) {
 

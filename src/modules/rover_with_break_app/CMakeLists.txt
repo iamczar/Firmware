@@ -34,9 +34,6 @@ px4_add_module(
 	MODULE examples__rover_with_break_app
 	MAIN rover_with_break_app
 	SRCS
-		#rover_with_break_app.c
-		RoverWithBrake.cpp
-		RoverWithBrake.hpp
+		rover_with_break_app.c
 	DEPENDS
-		px4_work_queue
 )
