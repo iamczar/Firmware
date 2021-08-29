@@ -161,8 +161,6 @@ RoverPositionControl::manual_control_setpoint_poll()
 					_act_controls.control[actuator_controls_s::INDEX_THROTTLE] = _manual_control_setpoint.z;
 					_act_controls.control[actuator_controls_s::INDEX_AIRBRAKES] = scale_brake_value(_manual_control_setpoint.z);
 
-					handle_shifter();
-
 					_reset_yaw_sp = true;
 				}
 
@@ -445,8 +443,6 @@ RoverPositionControl::Run()
 	/* run controller on gyro changes */
 	vehicle_angular_velocity_s angular_velocity;
 
-	PX4_INFO("Getting here");
-
 	if (_vehicle_angular_velocity_sub.update(&angular_velocity)) {
 
 		/* check vehicle control mode for changes to publication state */
@@ -538,6 +534,8 @@ RoverPositionControl::Run()
 			control_attitude(_vehicle_att, _att_sp);
 
 		}
+
+		handle_shifter();
 
 		if(_control_mode.flag_control_termination_enabled)
 		{
