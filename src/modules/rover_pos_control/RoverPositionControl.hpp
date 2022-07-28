@@ -168,6 +168,12 @@ private:
 		BODY,
 	} _velocity_frame{VelocityFrame::NED};
 
+	enum class GearPosition{
+		PARK = 3,
+		DRIVE = 4,
+		REVERSE = 5
+	};
+
 	float _manual_yaw_sp{0.0};
 	bool _reset_yaw_sp{true};
 
@@ -195,8 +201,9 @@ private:
 		(ParamFloat<px4::params::GND_MAN_Y_MAX>) _param_gnd_man_y_max,
 		(ParamFloat<px4::params::NAV_LOITER_RAD>) _param_nav_loiter_rad,
 
-		(ParamFloat<px4::params::ROV_GEAR_SRV_MAX>) _param_rover_gear_shift_position_max,
-		(ParamFloat<px4::params::ROV_GEAR_SRV_MIN>) _param_rover_gear_shift_position_min,
+		(ParamFloat<px4::params::ROV_DRIVE_POS>) _param_rover_gear_drive_position,
+		(ParamFloat<px4::params::ROV_PARK_POS>) _param_rover_gear_park_position,
+		(ParamFloat<px4::params::ROV_REVERSE_POS>) _param_rover_gear_reverse_position,
 
 		(ParamFloat<px4::params::ROV_BRAKE_MUL>) _param_rover_break_multiplier
 	)
@@ -221,6 +228,10 @@ private:
 	void		control_attitude(const vehicle_attitude_s &att, const vehicle_attitude_setpoint_s &att_sp);
 
 	float _gearShiftValue = 0;
+
+	const float _gear_max_position{1.0};
+	const float _gear_min_position{-1.0};
+
 	void handle_shifter();
 	float scale_brake_value(float brake_value);
 

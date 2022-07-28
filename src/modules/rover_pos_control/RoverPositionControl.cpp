@@ -175,26 +175,39 @@ RoverPositionControl::manual_control_setpoint_poll()
 
 void RoverPositionControl::handle_shifter()
 {
-	if(_relay_control_sub.copy(&_relay_control))
-	{
-		// gear shift up
-		if(3 == _relay_control.relay_id)
+	if(_relay_control_sub.copy(&_relay_control)) {
+
+		if(int(GearPosition::DRIVE) == _relay_control.relay_id)
 		{
 			if (_relay_control.relay_value)
 			{
-				_gearShiftValue = _param_rover_gear_shift_position_max.get();
+				_gearShiftValue = _param_rover_gear_drive_position.get();
 			}
 
 		}
 
-		// gear shift down
-		if(4 == _relay_control.relay_id)
-		{
+		if(int(GearPosition::PARK) == _relay_control.relay_id){
 			if (_relay_control.relay_value)
 			{
-				_gearShiftValue = _param_rover_gear_shift_position_min.get();
+				_gearShiftValue = _param_rover_gear_park_position.get();
 			}
 		}
+
+		if(int(GearPosition::REVERSE) == _relay_control.relay_id){
+			if (_relay_control.relay_value)
+			{
+				_gearShiftValue = _param_rover_gear_reverse_position.get();
+			}
+		}
+	}
+
+	if (_gearShiftValue < _gear_min_position){
+		_gearShiftValue = _gear_min_position;
+	}
+
+
+	if (_gearShiftValue > _gear_max_position){
+		_gearShiftValue = _gear_max_position;
 	}
 
 	_act_controls.control[actuator_controls_s::INDEX_FLAPS] = _gearShiftValue;
